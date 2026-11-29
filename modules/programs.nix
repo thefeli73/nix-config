@@ -73,7 +73,7 @@ in {
     mesa-demos
     btop
     lazygit
-    tea
+    pkgs-unstable.gitea-cli
     glab
     alejandra
     fastfetch
