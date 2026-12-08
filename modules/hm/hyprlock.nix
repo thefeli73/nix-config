@@ -74,10 +74,10 @@ in {
         # TIME
         {
           monitor = "";
-          text = "cmd[update:2000] echo \"$(date +\"%H:%M\")\"";
+          text = "cmd[update:2000] date '+<b>%H:%M</b>'";
           color = "rgba(${colors.gruvbox-rgb.fg1}, 1.0)";
           font_size = 94;
-          font_family = "Intel One Mono Bold";
+          font_family = "Intel One Mono";
           position = "40, 150";
           halign = "left";
           valign = "bottom";

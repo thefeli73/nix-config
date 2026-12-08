@@ -41,6 +41,20 @@
     btop
   ];
 
+  # Set a boot default without resetting manual choices on login.
+  systemd.services.boot-power-profile = {
+    description = "Set Power Saver at boot";
+    wantedBy = ["graphical.target"];
+    requires = ["power-profiles-daemon.service"];
+    after = ["power-profiles-daemon.service"];
+    before = ["display-manager.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${lib.getExe' pkgs.power-profiles-daemon "powerprofilesctl"} set power-saver";
+      RemainAfterExit = true;
+    };
+  };
+
   # host-specific services
   services = {
     # Intel CPU overheating support
