@@ -8,7 +8,7 @@
     settings = {
       general = {
         ignore_dbus_inhibit = false;
-        after_sleep_cmd = "${pkgs.hyprland}/bin/hyprctl dispatch dpms on"; # to avoid having to press a key twice to turn on the display.
+        after_sleep_cmd = "${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'"; # Wake displays without a second key press.
         before_sleep_cmd = "${pkgs.systemd}/bin/loginctl lock-session"; # lock before suspend.
         lock_cmd = "${pkgs.procps}/bin/pidof hyprlock || ${randomHyprlock}/bin/random-hyprlock";
       };

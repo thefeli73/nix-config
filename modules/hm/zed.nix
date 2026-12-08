@@ -18,7 +18,7 @@
       "nix"
       "latex"
     ];
-    extraPackages = with pkgs; [alejandra nil texlab texlive.combined.scheme-full];
+    extraPackages = with pkgs; [alejandra nil texlab texliveFull];
     userSettings = {
       edit_predictions = {
         allow_data_collection = "no";

@@ -7,14 +7,14 @@
 in {
   programs.rofi = {
     enable = true;
-    modes = [
-      "drun"
-      "window"
-    ];
-    terminal = "ghostty";
-    font = "Intel One Mono 14";
-    location = "center";
-    extraConfig = {
+    settings = {
+      modes = [
+        "drun"
+        "window"
+      ];
+      terminal = "ghostty";
+      font = "Intel One Mono 14";
+      location = 0;
       "sort" = false;
       "matching" = "fuzzy";
       "disable-history" = false;

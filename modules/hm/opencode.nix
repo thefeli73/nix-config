@@ -1,7 +1,20 @@
-{pkgs-unstable, ...}: let
+{
+  lib,
+  pkgs-unstable,
+  ...
+}: let
   ohMyOpenCodeSlimPlugin = "oh-my-opencode-slim@3.0.8";
   dcpPlugin = "@tarquinen/opencode-dcp@3.2.1";
 in {
+  # Apply CLI preferences without replacing cli.json or relocating opencode.json.
+  home.sessionVariables.OPENCODE_CLI_CONFIG_CONTENT = lib.escape ["\\" "\"" "$" "`"] (builtins.toJSON {
+    theme.name = "gruvbox";
+    scroll = {
+      speed = 1;
+      acceleration = false;
+    };
+  });
+
   programs.opencode = {
     enable = true;
     package = pkgs-unstable.opencode;
@@ -17,12 +30,6 @@ in {
         general.disable = true;
       };
       lsp = true;
-    };
-    tui = {
-      theme = "gruvbox";
-      scroll_speed = 1;
-      scroll_acceleration.enabled = false;
-      plugin = [dcpPlugin];
     };
     #skills = /home/schulze/git/nix-config/modules/hm/opencode/.agents/skills;
     context = ''

@@ -1,10 +1,17 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
   internalDisplay = "eDP-1";
-  internalMonitor = "${internalDisplay}, 1920x1200@60.00, 6880x240, 1";
+  internalMonitor = {
+    output = internalDisplay;
+    mode = "1920x1200@60.00";
+    position = "6880x240";
+    scale = "1";
+  };
+  toLua = lib.generators.toLua {multiline = false;};
   hyprlandService = "wayland-wm@hyprland.desktop.service";
 
   lidPolicy = pkgs.writeShellScript "hurricane-lid-policy" ''
@@ -61,9 +68,9 @@
           if internal_powered "$monitors"; then
             return 0
           elif internal_present "$monitors"; then
-            timeout_cmd ${pkgs.hyprland}/bin/hyprctl dispatch dpms on '${internalDisplay}' || true
+            timeout_cmd ${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = "on", monitor = "${internalDisplay}" })' || true
           else
-            timeout_cmd ${pkgs.hyprland}/bin/hyprctl keyword monitor '${internalMonitor}' || true
+            timeout_cmd ${pkgs.hyprland}/bin/hyprctl eval 'hl.monitor(${toLua (internalMonitor // {disabled = false;})})' || true
           fi
         fi
         ${pkgs.coreutils}/bin/sleep 0.25
@@ -80,9 +87,9 @@
       if internal_powered "$monitors"; then
         return 0
       elif internal_present "$monitors"; then
-        timeout_cmd ${pkgs.hyprland}/bin/hyprctl dispatch dpms on '${internalDisplay}'
+        timeout_cmd ${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = "on", monitor = "${internalDisplay}" })'
       else
-        timeout_cmd ${pkgs.hyprland}/bin/hyprctl keyword monitor '${internalMonitor}'
+        timeout_cmd ${pkgs.hyprland}/bin/hyprctl eval 'hl.monitor(${toLua (internalMonitor // {disabled = false;})})'
       fi
     }
 
@@ -94,7 +101,7 @@
           if ! internal_present "$monitors"; then
             return 0
           fi
-          timeout_cmd ${pkgs.hyprland}/bin/hyprctl keyword monitor '${internalDisplay}, disable' || true
+          timeout_cmd ${pkgs.hyprland}/bin/hyprctl eval 'hl.monitor({ output = "${internalDisplay}", disabled = true })' || true
         fi
         ${pkgs.coreutils}/bin/sleep 0.25
       done
@@ -209,9 +216,21 @@
   '';
 in {
   wayland.windowManager.hyprland.settings.monitor = [
-    "DP-3, 3440x1440@99.98, 0x0, 1, cm, auto" # Philips Ultrawide left
-    "HDMI-A-1, 3440x1440@99.98, 3440x0, 1, cm, auto" # Philips Ultrawide right
-    internalMonitor # internal display
+    {
+      output = "DP-3"; # Philips Ultrawide left
+      mode = "3440x1440@99.98";
+      position = "0x0";
+      scale = "1";
+      cm = "auto";
+    }
+    {
+      output = "HDMI-A-1"; # Philips Ultrawide right
+      mode = "3440x1440@99.98";
+      position = "3440x0";
+      scale = "1";
+      cm = "auto";
+    }
+    internalMonitor
   ];
 
   systemd.user.services.hyprland-lid-policy = {

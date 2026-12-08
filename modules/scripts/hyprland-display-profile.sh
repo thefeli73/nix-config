@@ -5,24 +5,62 @@ usage() {
   printf '       %s sdr-temporary -- command [args...]\n' "$0" >&2
 }
 
-apply_profile() {
-  profile="$1"
+hypr_eval() {
+  local reply status=0
+  reply="$(hyprctl eval "$1")" || status=$?
+  if (( status != 0 )) || [[ "$reply" != "ok" ]]; then
+    printf 'Hyprland eval failed: %s\n' "$reply" >&2
+    return "$((status == 0 ? 1 : status))"
+  fi
+  printf '%s\n' "$reply"
+}
 
-  case "$profile" in
+apply_profile() {
+  local primary_refresh secondary_refresh vrr bitdepth=8 cm=srgb brightness=1
+  case "$1" in
     powersave)
-      hyprctl --batch 'keyword misc:vrr 0; keyword monitor DP-1, 2560x1440@120.00, 0x0, 1, vrr, 0, cm, srgb; keyword monitor DP-3, 2560x1440@120.00, auto-right, 1, vrr, 0, cm, srgb'
+      primary_refresh=120.00 secondary_refresh=120.00 vrr=0
       ;;
     balanced)
-      hyprctl --batch 'keyword misc:vrr 2; keyword monitor DP-1, 2560x1440@200.00, 0x0, 1, vrr, 2, cm, srgb; keyword monitor DP-3, 2560x1440@143.97, auto-right, 1, vrr, 2, cm, srgb'
+      primary_refresh=200.00 secondary_refresh=143.97 vrr=2
       ;;
     performance)
-      hyprctl --batch 'keyword misc:vrr 2; keyword monitor DP-1, 2560x1440@200.00, 0x0, 1, vrr, 2, bitdepth, 10, cm, hdr, sdrbrightness, 1.2; keyword monitor DP-3, 2560x1440@143.97, auto-right, 1, vrr, 2, bitdepth, 10, cm, hdr, sdrbrightness, 1.2'
+      primary_refresh=200.00 secondary_refresh=143.97 vrr=2 bitdepth=10 cm=hdr brightness=1.2
       ;;
     *)
-      printf 'Unknown Hyprland display profile: %s\n' "$profile" >&2
+      printf 'Unknown Hyprland display profile: %s\n' "$1" >&2
       exit 2
       ;;
   esac
+
+  hypr_eval "
+    hl.config({ misc = { vrr = $vrr } })
+    hl.monitor({ output = 'DP-1', mode = '2560x1440@$primary_refresh', position = '0x0',
+                 scale = '1', vrr = $vrr, cm = '$cm', bitdepth = $bitdepth, sdrbrightness = $brightness })
+    hl.monitor({ output = 'DP-3', mode = '2560x1440@$secondary_refresh', position = 'auto-right',
+                 scale = '1', vrr = $vrr, cm = '$cm', bitdepth = $bitdepth, sdrbrightness = $brightness })
+  "
+}
+
+screenshot_rules() {
+  # Tracked HDR outputs have exact rules. hl.monitor merges these fields into their existing calibration.
+  jq -er --arg cm "$1" '
+    if type != "array" then error("Expected a monitor array") else . end
+    | map(select(.colorManagementPreset == "hdr")
+      # Use code points so names cannot be interpreted as Lua or hyprctl syntax.
+      | (.name | if length > 0 and index("\u0000") == null then explode | join(",")
+                 else error("Invalid monitor name") end) as $output
+      | (if $cm == "hdr" and (.currentFormat | test("2101010")) then 10 else 8 end) as $bitdepth
+      | "hl.monitor({ output = utf8.char(\($output)), cm = \($cm | @json), bitdepth = \($bitdepth) })")
+    | join("\n")
+  '
+}
+
+restore() {
+  local status="$1" restore_status=0
+  trap '' INT TERM
+  hypr_eval "$2" >/dev/null || restore_status=$?
+  exit "$((status != 0 ? status : restore_status))"
 }
 
 sdr_temporary() {
@@ -37,34 +75,15 @@ sdr_temporary() {
     exit 2
   fi
 
+  local monitors_json sdr_lua
   monitors_json="$(hyprctl monitors -j)"
-  mapfile -t hdr_monitors < <(printf '%s' "$monitors_json" | jq -r '.[] | select(.colorManagementPreset == "hdr") | .name')
-
-  restore_batch=""
-  sdr_batch=""
-
-  for name in "${hdr_monitors[@]}"; do
-    restore_line=$(printf '%s' "$monitors_json" | jq -r --arg name "$name" '.[] | select(.name==$name) |
-      "\(.name), \(.width)x\(.height)@\(.refreshRate), \(.x)x\(.y), \(.scale), vrr, \(.vrr | if . then 1 else 0 end), bitdepth, \(
-        if (.currentFormat | test("2101010")) then 10 else 8 end
-      ), cm, hdr, sdrbrightness, \(.sdrBrightness)"')
-
-    sdr_line=$(printf '%s' "$monitors_json" | jq -r --arg name "$name" '.[] | select(.name==$name) | "\(.name), \(.width)x\(.height)@\(.refreshRate), \(.x)x\(.y), \(.scale), vrr, \(.vrr | if . then 1 else 0 end)"')
-
-    restore_batch+="keyword monitor ${restore_line}; "
-    sdr_batch+="keyword monitor ${sdr_line}; "
-  done
-
-  restore() {
-    if [[ -n "$restore_batch" ]]; then
-      hyprctl --batch "$restore_batch" >/dev/null
-    fi
-  }
-
-  trap restore EXIT INT TERM
-
-  if [[ -n "$sdr_batch" ]]; then
-    hyprctl --batch "$sdr_batch" >/dev/null
+  sdr_lua="$(screenshot_rules srgb <<<"$monitors_json")"
+  if [[ -n "$sdr_lua" ]]; then
+    restore_lua="$(screenshot_rules hdr <<<"$monitors_json")"
+    trap 'restore "$?" "$restore_lua"' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    hypr_eval "$sdr_lua" >/dev/null
     sleep 0.2
   fi
 

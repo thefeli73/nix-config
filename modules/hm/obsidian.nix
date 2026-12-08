@@ -13,10 +13,15 @@ in {
     cli.enable = true;
   };
 
-  xdg.configFile = {
-    "obsidian/obsidian.json" = {
-      force = true;
-      source = lib.mkForce (json.generate "obsidian.json" {
+  # Keep the existing vault ID while letting Obsidian write its config.
+  home.activation.obsidian = lib.mkForce (lib.hm.dag.entryAfter ["linkGeneration"] (
+    lib.hm.generators.mkImpureConfigMerger {
+      inherit pkgs;
+      format = "json";
+      empty = "{}";
+      jqOperation = "$dynamic * $static";
+      path = config.xdg.configHome + "/obsidian/obsidian.json";
+      staticSettings = json.generate "obsidian.json" {
         vaults.d1112bc6dce7ea81 = {
           path = vaultHomePath;
           ts = 1728741178924;
@@ -25,9 +30,12 @@ in {
         frame = "hidden";
         updateDisabled = true;
         cli = true;
-      });
-    };
+      };
+      verboseMsg = "Merging existing Obsidian config with generated template";
+    }
+  ));
 
+  xdg.configFile = {
     "obsidian/d1112bc6dce7ea81.json".source = json.generate "obsidian-window.json" {
       isMaximized = true;
       devTools = false;

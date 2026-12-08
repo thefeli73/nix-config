@@ -186,11 +186,9 @@ in {
     bluetooth.enable = true;
 
     # Logitech Unifying Receiver support
-    logitech.wireless = {
-      enable = true;
-      enableGraphical = true;
-    };
+    logitech.wireless.enable = true;
   };
+  programs.solaar.enable = true;
 
   # power management tool which allows for managing hibernate and suspend states
   powerManagement.enable = true;

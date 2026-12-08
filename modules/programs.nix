@@ -44,6 +44,20 @@
     ];
   };
 in {
+  nixpkgs.overlays = [
+    (final: prev: {
+      nextcloud-client = prev.nextcloud-client.overrideAttrs (old: {
+        # Backport the Qt 6.12 build fix until Nixpkgs includes it.
+        patches =
+          (old.patches or [])
+          ++ prev.lib.optional (old.version == "35.0.3") (final.fetchurl {
+            url = "https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.patch";
+            hash = "sha256-NhEodeDLV+zLn5PJmteruSJjeCFQ8DsgTKGkADxrU+k=";
+          });
+      });
+    })
+  ];
+
   # Common packages for ALL systems
   environment.systemPackages = with pkgs; [
     # misc
@@ -90,7 +104,6 @@ in {
     hugo
     nodejs_24
     pnpm_12
-    cypress
     playwright
     playwright-driver.browsers
     pkgs-unstable.agent-browser # Headless browser automation CLI for AI agents

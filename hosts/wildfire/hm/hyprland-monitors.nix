@@ -5,15 +5,30 @@
 }: let
   scripts = import ../../../modules/scripts {inherit pkgs;};
 in {
-  # Home Manager Hyprland monitors
-  wayland.windowManager.hyprland.settings = {
-    exec-once = lib.mkAfter [
-      "${scripts.desktop-power-profile}/bin/desktop-power-profile set powersave"
-    ];
+  wayland.windowManager.hyprland = {
+    extraConfig = lib.mkAfter ''
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("${scripts.desktop-power-profile}/bin/desktop-power-profile set powersave")
+      end)
+    '';
 
-    monitor = [
-      "DP-3, 2560x1440@120.00, auto-right, 1, vrr, 0, cm, srgb"
-      "DP-1, 2560x1440@120.00, 0x0, 1, vrr, 0, cm, srgb"
+    settings.monitor = [
+      {
+        output = "DP-3";
+        mode = "2560x1440@120.00";
+        position = "auto-right";
+        scale = "1";
+        vrr = 0;
+        cm = "srgb";
+      }
+      {
+        output = "DP-1";
+        mode = "2560x1440@120.00";
+        position = "0x0";
+        scale = "1";
+        vrr = 0;
+        cm = "srgb";
+      }
     ];
   };
 }

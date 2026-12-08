@@ -44,39 +44,35 @@ in {
   # ================================
   # HYPRLAND & SESSION MANAGEMENT
   # ================================
-  programs = {
-    # Main Hyprland configuration
-    hyprland = {
-      enable = true;
-      withUWSM = true; # Enable Universal Wayland Session Manager
-      # Use cutting-edge Hyprland from flake input (latest features)
-      package = pkgs.hyprland;
-      portalPackage = pkgs.xdg-desktop-portal-hyprland;
-    };
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true; # Enable Universal Wayland Session Manager
+    package = pkgs.hyprland;
+    portalPackage = pkgs.xdg-desktop-portal-hyprland;
+  };
 
-    # regreet: Modern, customizable greeter for greetd
-    regreet = {
-      enable = true;
-      theme = {
-        name = "Colloid-Green-Dark-Gruvbox";
-        package = pkgs.colloid-gtk-theme.override {
-          colorVariants = ["dark"];
-          themeVariants = ["green"];
-          tweaks = [
-            "gruvbox"
-            "rimless"
-            "float"
-          ];
-        };
+  # regreet: Modern, customizable greeter for greetd
+  services.displayManager.regreet = {
+    enable = true;
+    theme = {
+      name = "Colloid-Green-Dark-Gruvbox";
+      package = pkgs.colloid-gtk-theme.override {
+        colorVariants = ["dark"];
+        themeVariants = ["green"];
+        tweaks = [
+          "gruvbox"
+          "rimless"
+          "float"
+        ];
       };
-      iconTheme = {
-        name = "Papirus-Dark";
-        package = pkgs.papirus-icon-theme.override {color = "black";};
-      };
-      cursorTheme = {
-        name = "capitaine-cursors";
-        package = pkgs.capitaine-cursors;
-      };
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme.override {color = "black";};
+    };
+    cursorTheme = {
+      name = "capitaine-cursors";
+      package = pkgs.capitaine-cursors;
     };
   };
 
