@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ./hardware-configuration.nix
     ../../modules/common.nix
@@ -12,6 +16,9 @@
   ];
 
   networking.hostName = "hurricane";
+
+  # Use the LUKS mapper to avoid a root mount timeout at the passphrase prompt.
+  fileSystems."/".device = lib.mkForce "/dev/mapper/luks-5a27f03e-2d09-4590-9ba2-052059fc7e06";
 
   # Network security specific to host
   networking.firewall.allowedTCPPorts = [];

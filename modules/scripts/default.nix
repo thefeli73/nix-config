@@ -52,10 +52,10 @@
       pkgs.procps
       pkgs.coreutils
       pkgs.gnused
-      pkgs.hyprland
       pkgs.hyprlock
       pkgs.rofi
       pkgs.systemd
+      pkgs.uwsm
     ];
     text = builtins.readFile ./rofi-powermenu.sh;
   };

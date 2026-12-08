@@ -112,7 +112,7 @@ in {
     nextcloud-client
     pkgs-unstable.signal-desktop
     slack
-    libreoffice-fresh
+    libreoffice
     tor-browser
     ungoogled-chromium
     plexamp
@@ -140,12 +140,6 @@ in {
   ];
 
   programs = {
-    # CLI tools
-    command-not-found = {
-      enable = true;
-      dbPath = "/run/current-system/sw/bin/sqlite3";
-    };
-
     # Runtime linker for editor-downloaded language servers on NixOS
     nix-ld.enable = true;
 

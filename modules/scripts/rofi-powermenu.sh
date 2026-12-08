@@ -65,7 +65,7 @@ case "$choice" in
     ;;
   "$logout")
     if confirm; then
-      exec hyprctl dispatch exit
+      exec uwsm stop
     fi
     ;;
   "$reboot")

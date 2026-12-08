@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   scripts = import ../../modules/scripts {inherit pkgs;};
 in {
   imports = [
@@ -14,6 +18,9 @@ in {
   ];
 
   networking.hostName = "wildfire";
+
+  # Use the LUKS mapper to avoid a root mount timeout at the passphrase prompt.
+  fileSystems."/".device = lib.mkForce "/dev/mapper/luks-be9995ed-6b36-4f4d-a374-28a85fc50ed8";
 
   # AMD GPU support
   boot.initrd.kernelModules = ["amdgpu"]; # AMD GPU kernel module

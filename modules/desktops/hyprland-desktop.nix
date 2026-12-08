@@ -29,9 +29,6 @@ in {
     # Storage integration for Nautilus
     gvfs.enable = true;
     udisks2.enable = true;
-
-    # Hypridle, idle daemon
-    hypridle.enable = true;
   };
 
   # ================================
@@ -81,9 +78,6 @@ in {
         package = pkgs.capitaine-cursors;
       };
     };
-
-    # Waybar status bar & panel
-    waybar.enable = true;
   };
 
   # ================================
@@ -130,7 +124,7 @@ in {
   # session variables
   environment.sessionVariables = {
     # Set Firefox as default browser
-    BROWSER = "${pkgs.lib.getBin pkgs.firefox}";
+    BROWSER = "${pkgs.lib.getExe pkgs.firefox}";
     # Enable Wayland support for Electron apps (VS Code, Discord, etc.)
     NIXOS_OZONE_WL = "1";
   };
