@@ -108,7 +108,7 @@ in {
     playwright-driver.browsers
     pkgs-unstable.agent-browser # Headless browser automation CLI for AI agents
     docker-buildx
-    pkgs-unstable.pgadmin4-desktopmode # Includes the fix for pg_attver in generated SQL
+    pgadmin4-desktopmode
     postgresql_15
     beam27Packages.erlang
     beam27Packages.erlfmt
