@@ -39,7 +39,7 @@ in {
     (with pkgs; [
       lact
       #multiviewer-for-f1
-      wasabiwallet
+      #wasabiwallet
       prismlauncher
       #davinci-resolve
       #ardour
