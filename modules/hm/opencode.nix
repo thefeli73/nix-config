@@ -3,8 +3,8 @@
   pkgs-unstable,
   ...
 }: let
-  ohMyOpenCodeSlimPlugin = "oh-my-opencode-slim@3.0.8";
-  dcpPlugin = "@tarquinen/opencode-dcp@3.2.1";
+  ohMyOpenCodeSlimPlugin = "oh-my-opencode-slim@3.0.9";
+  dcpPlugin = "@tarquinen/opencode-dcp@3.2.2";
 in {
   # Apply CLI preferences without replacing cli.json or relocating opencode.json.
   home.sessionVariables.OPENCODE_CLI_CONFIG_CONTENT = lib.escape ["\\" "\"" "$" "`"] (builtins.toJSON {
