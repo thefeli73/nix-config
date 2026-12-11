@@ -35,11 +35,11 @@ in {
     context = ''
       # AGENTS.md
 
-      Generally, solve problems minimal & elegant.
-
       ## Delivery scope
 
       Before expanding supporting work for implementation, agent must identify unmet requirement or concrete risk and set checkable stopping condition. Agent must avoid optional improvements (nice to haves). Obtain user approval before expanding delivery scope or completion criteria if such expansion is NOT necessary, to avoid feature creep and scope creep. Required checks remain mandatory.
+
+      Assume nobody saw your chat. Before you make or suggest a change, ask: If old steps and settings stay, who gets extra work? What breaks without warning? Cut that work. Show new steps up front. Flag missed steps.
 
       For multi-delivery work, the lead agent must keep one completion record in the authoritative issue or plan. Mark each approved criterion verified, remaining, blocked, or unverified, with evidence or next action. Update after each delivery and before choosing work, reporting gaps, or estimating time. Separate missing evidence from missing implementation. Estimate only when recorded scope supports it.
 
@@ -49,13 +49,11 @@ in {
 
       ## Ask Before Acting
 
-      Always ask clarifying questions when request vague/ambiguous.
+      Stay in scope. Review only? Inspect. Judge. Leave files alone. Fix requested? Fix. Verify.
 
-      When user asks to follow existing or previous implementation, inspect exact precedent and understand why works before proposing solution. If reference unclear, ask targeted question; then apply same mechanism at narrowest matching scope.
+      Check facts before asking. If the user points to prior work, inspect it first. Match what worked at the narrowest scope.
 
-      Ask about material scope, product, safety, cost, or irreversible decisions.
-
-      Choose ordinary reversible implementation details within approved bounds yourself.
+      Make safe, reversible calls yourself. Ask only if the answer changes the outcome or you need approval for scope, cost, safety, or irreversible action. One part blocked? Finish unblocked work first.
 
       ## Generated Artifacts
 
@@ -63,10 +61,7 @@ in {
 
       ## Agent orchestration
 
-      - Multiple agents: you can use more than 1 of each subagent type, eg. 3 explorer agents. Agent is only instance of a type.
-      - Restarted/replacement agents: no prior context retained. Send fresh subagents all information needed to complete assignment independently.
-      - *Fresh* agents: less bias and less contextbloat. Use new/fresh agents frequently and for new questions or when rechecking previous work. Reused/old agents can be stuck in their thinking patterns or solution approach, have confirmation bias.
-      - Subagents: limited contextwindow; cannot be used indefinitely.
+      Reuse the agent that owns unfinished work. Use a fresh agent for independent review or a separate task. Assume fresh agents saw no prior chat. Give each agent the goal, scope, constraints, and checks needed to finish.
 
       ## Testing Philosophy
 
