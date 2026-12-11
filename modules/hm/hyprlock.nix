@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  dailyQuote,
+  ...
+}: let
   colors = import ../gruvbox-theme.nix;
   forest5 = ./images/forest-5.jpg;
   forest6 = ./images/forest-6.jpg;
@@ -17,6 +21,8 @@
     exec ${pkgs.hyprlock}/bin/hyprlock "$@"
   '';
 in {
+  imports = [./daily-quote.nix];
+
   _module.args.randomHyprlock = randomHyprlock;
 
   home.packages = [randomHyprlock];
@@ -81,6 +87,23 @@ in {
           position = "40, 150";
           halign = "left";
           valign = "bottom";
+        }
+
+        # DAILY QUOTE
+        {
+          monitor = "";
+          text = "cmd[update:60000] ${dailyQuote}/bin/daily-quote show";
+          color = "rgba(${colors.gruvbox-rgb.fg0}, 1.0)";
+          font_size = 22;
+          font_family = "Intel One Mono Light";
+          text_align = "left";
+          shadow_color = "rgba(${colors.gruvbox-rgb.bg0_h}, 1.0)";
+          shadow_size = 3;
+          shadow_passes = 3;
+          shadow_boost = 1.8;
+          position = "45, -88";
+          halign = "left";
+          valign = "top";
         }
       ];
     };
