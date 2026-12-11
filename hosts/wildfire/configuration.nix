@@ -30,6 +30,7 @@ in {
 
   # Network security specific to host
   networking.firewall.allowedTCPPorts = [
+    4096 # OpenCode
     8081 # Expo
   ];
   networking.firewall.allowedUDPPorts = [];
