@@ -25,6 +25,7 @@ in {
         ohMyOpenCodeSlimPlugin
         dcpPlugin
       ];
+      plugins = ["opencode-mobile-notifications"];
       agent = {
         explore.disable = true;
         general.disable = true;
