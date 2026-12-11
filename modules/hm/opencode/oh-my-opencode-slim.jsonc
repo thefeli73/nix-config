@@ -5,16 +5,21 @@
     "openai": {
       "orchestrator": { "model": "openai/gpt-6.3-astra-fast",                   "variant": "high",   "skills": ["*"],                       "mcps": [ "*", "!context7"] },
        "oracle":      { "model": "openai/gpt-6.3-astra-fast",                   "variant": "xhigh",  "skills": [
-	       "code-simplification",
-	       "codebase-design"
+	       "codebase-design",
+	       "domain-modeling",
+	       "simplify",
+	       "step-back"
        ],     "mcps": [] },
-       "librarian":   { "model": "openai/gpt-6.2-sol-ultrafast",                "variant": "low",    "skills": [],                          "mcps": [ "websearch", "context7", "grep_app" ] },
-       "explorer":    { "model": "openai/gpt-6.2-sol-ultrafast",                "variant": "low",    "skills": [],                          "mcps": [] },
+       "explorer":    { "model": "openai/gpt-6.2-sol-ultrafast",                "variant": "low",    "skills": [],                          "mcps": [ "context7", "gh_grep" ] },
        "designer":    { "model": "openai/gpt-6.3-astra-fast",                   "variant": "high",   "skills": [
+	       "agent-browser",
+	       "copy-editing",
 	       "copywriting",
 	       "cro",
+	       "deanchor",
 	       "frontend-design",
 	       "next-dev-loop",
+	       "react-doctor",
 	       "shadcn",
 	       "test-driven-development",
 	       "unslop",
@@ -25,11 +30,14 @@
 	       "web-design-guidelines"
        ], "mcps": [] },
        "fixer":       { "model": "openai/gpt-6.3-astra-fast",                   "variant": "medium", "skills": [
+	       "agent-browser",
 	       "expo-dev-client",
 	       "next-cache-components-optimizer",
 	       "next-dev-loop",
 	       "ponytail",
+	       "react-doctor",
 	       "shadcn",
+	       "simplify",
 	       "test-driven-development",
 	       "vercel-react-best-practices",
 	       "vercel-react-native-skills",
