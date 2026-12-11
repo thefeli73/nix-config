@@ -14,13 +14,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "codemap": {
-      "commit": "22751840b97c9f5d4d4d90530a0d332a2a42088a",
-      "computedHash": "4865202e4bba8207280f6011a81f73602a9b982639a4861fc07940e3189196b9",
-      "skillPath": "src/skills/codemap/SKILL.md",
-      "source": "alvinunreal/oh-my-opencode-slim",
-      "sourceType": "github"
-    },
     "copy-editing": {
       "commit": "8fd2fcade2fd6629026e9dfe6d133b55b36968b9",
       "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
