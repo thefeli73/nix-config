@@ -21,11 +21,11 @@ in {
     commands.guardrail = ./opencode/commands/guardrail.md;
     settings = {
       autoupdate = false;
-      plugin = [
+      plugins = [
         ohMyOpenCodeSlimPlugin
         dcpPlugin
+        "opencode-mobile-notifications"
       ];
-      plugins = ["opencode-mobile-notifications"];
       agent = {
         explore.disable = true;
         general.disable = true;
