@@ -28,12 +28,15 @@ in {
     rocmPackages.clr.icd # OpenCL
   ];
 
-  # Network security specific to host
-  networking.firewall.allowedTCPPorts = [
-    4096 # OpenCode
-    8081 # Expo
-  ];
-  networking.firewall.allowedUDPPorts = [];
+  networking.firewall = {
+    allowedTCPPorts = [
+      8081 # Expo
+    ];
+
+    interfaces.wg-felix.allowedTCPPorts = [
+      4096 # OpenCode
+    ];
+  };
 
   # host-specific packages
   environment.systemPackages =
