@@ -22,10 +22,10 @@ apply_profile() {
       primary_refresh=120.00 secondary_refresh=120.00 vrr=0
       ;;
     balanced)
-      primary_refresh=200.00 secondary_refresh=143.97 vrr=2
+      primary_refresh=143.97 secondary_refresh=200.00 vrr=2
       ;;
     performance)
-      primary_refresh=200.00 secondary_refresh=143.97 vrr=2 bitdepth=10 cm=hdr brightness=1.2
+      primary_refresh=143.97 secondary_refresh=200.00 vrr=2 bitdepth=10 cm=hdr brightness=1.2
       ;;
     *)
       printf 'Unknown Hyprland display profile: %s\n' "$1" >&2
