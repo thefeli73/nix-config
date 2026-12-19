@@ -125,6 +125,12 @@ in {
     NIXOS_OZONE_WL = "1";
   };
 
+  qt = {
+    enable = true;
+    platformTheme = "kde";
+  };
+  environment.etc."xdg/kdeglobals".source = "${pkgs.kde-gruvbox}/share/color-schemes/Gruvbox.colors";
+
   # ================================
   # HYPRLAND DESKTOP PACKAGES
   # ================================
@@ -159,7 +165,7 @@ in {
     # ---- APPLICATION INTEGRATION ----
     pkgs-unstable.codex # Codex OAuth login for CodexBar
     scripts.codexbar-cli # ChatGPT subscription usage limits
-    libsForQt5.qt5ct # Qt5 application theming control
+    kdePackages.plasma-integration.qt5 # The KDE platform theme only includes Qt 6 by default.
     nautilus # GNOME file manager (GTK)
   ];
 

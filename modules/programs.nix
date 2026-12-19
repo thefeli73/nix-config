@@ -58,6 +58,9 @@ in {
     })
   ];
 
+  # Keep servers and credentials in the user's writable Konversation profile.
+  environment.etc."xdg/konversationrc".text = import ./konversation.nix pkgs.lib;
+
   # Common packages for ALL systems
   environment.systemPackages = with pkgs; [
     # misc
@@ -125,6 +128,7 @@ in {
     nextcloud-client
     pkgs-unstable.signal-desktop
     slack
+    kdePackages.konversation
     libreoffice
     tor-browser
     ungoogled-chromium
