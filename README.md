@@ -24,7 +24,7 @@ nix-config/
 
 ### Wildfire (Desktop Workstation)
 
-- **GPU**: AMD with `lact` daemon for GPU control
+- **GPU**: Desktop power profiles control the AMD GPU. LACT is installed without its background service.
 - **Features**: Gaming setup with Steam, DaVinci Resolve, Ardour
 - **Special**: LUKS encryption, dedicated GPU configuration
 

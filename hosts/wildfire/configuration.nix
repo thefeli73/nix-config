@@ -67,19 +67,15 @@ in {
     }
   ];
 
-  # host-specific Systemd services
-  systemd = {
-    packages = with pkgs; [lact];
-    services.lact = {
-      description = "AMDGPU Control Daemon";
-      after = ["multi-user.target"];
-      wantedBy = ["multi-user.target"];
-      serviceConfig = {
-        ExecStart = "${pkgs.lact}/bin/lact daemon";
-      };
-      enable = true;
-    };
-  };
+  services.udev.extraRules = ''
+    # AURA LED controller, Blue Snowball and HyperX 7.1 Audio.
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="19af", ATTR{power/control}="auto"
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0d8c", ATTR{idProduct}=="0005", ATTR{power/control}="auto"
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0951", ATTR{idProduct}=="16a4", ATTR{power/control}="auto"
+
+    # Allow the RTL8852BE Wi-Fi adapter to suspend when idle.
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10ec", ATTR{device}=="0xb852", ATTR{power/control}="auto"
+  '';
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

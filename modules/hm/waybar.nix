@@ -13,6 +13,14 @@
     then ""
     else osConfig.networking.hostName or "";
   isWildfire = hostName == "wildfire";
+  # Let the audio device sleep when only the visualiser is listening.
+  passiveCava = lib.optionalAttrs isWildfire {
+    cava_config = "${pkgs.writeText "waybar-cava.conf" ''
+      [input]
+      method = pipewire
+      active = 0
+    ''}";
+  };
   codexbar = scripts.codexbar-waybar;
   codexbarModule = {
     exec = "${codexbar}/bin/codexbar-waybar";
@@ -73,24 +81,26 @@ in {
           format = " {:%H:%M}";
           "format-alt" = " {:%a %F}";
         };
-        cava = {
-          framerate = 60;
-          autosens = 1;
-          sensitivity = 2;
-          bars = 18;
-          "lower_cutoff_freq" = 50;
-          "higher_cutoff_freq" = 10000;
-          method = "pipewire";
-          source = "auto";
-          stereo = false;
-          "bar_delimiter" = 0;
-          "noise_reduction" = 0.7;
-          "input_delay" = 2;
-          "hide_on_silence" = true;
-          "sleep_timer" = 3;
-          "format-icons" = [" " "▁" "▂" "▃" "▄" "▅" "▆" "▇" "█"];
-          actions = {"on-click-right" = "mode";};
-        };
+        cava =
+          passiveCava
+          // {
+            framerate = 60;
+            autosens = 1;
+            sensitivity = 2;
+            bars = 18;
+            "lower_cutoff_freq" = 50;
+            "higher_cutoff_freq" = 10000;
+            method = "pipewire";
+            source = "auto";
+            stereo = false;
+            "bar_delimiter" = 0;
+            "noise_reduction" = 0.7;
+            "input_delay" = 2;
+            "hide_on_silence" = true;
+            "sleep_timer" = 3;
+            "format-icons" = [" " "▁" "▂" "▃" "▄" "▅" "▆" "▇" "█"];
+            actions = {"on-click-right" = "mode";};
+          };
         "idle_inhibitor" = {
           format = "{icon}";
           "format-icons" = {
