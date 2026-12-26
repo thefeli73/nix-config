@@ -3,7 +3,7 @@
   pkgs-unstable,
   ...
 }: let
-  ohMyOpenCodeSlimPlugin = "oh-my-opencode-slim@3.0.9";
+  ohMyOpenCodeSlimPlugin = "oh-my-opencode-slim@3.0.10";
   dcpPlugin = "@tarquinen/opencode-dcp@3.2.2";
 in {
   # Apply CLI preferences without replacing cli.json or relocating opencode.json.
