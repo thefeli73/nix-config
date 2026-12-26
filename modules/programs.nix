@@ -110,6 +110,7 @@ in {
     playwright
     playwright-driver.browsers
     pkgs-unstable.agent-browser # Headless browser automation CLI for AI agents
+    pkgs-unstable.opencode-desktop
     docker-buildx
     pgadmin4-desktopmode
     postgresql_15
